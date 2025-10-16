@@ -1,0 +1,25 @@
+<div class="container mt-5 p-4 border rounded shadow-sm bg-light">
+  <h2 class="text-primary mb-4">Parent Component</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="username"
+    placeholder="Enter your name"
+    class="form-control mb-3"
+  />
+
+  <h4 class="mb-4">Message from child: <span class="text-success">{{ receivedMessage }}</span></h4>
+
+  <app-child-component
+    [recievedusername]="username"
+    (messageEvent)="onMessageReceived($event)">
+  </app-child-component>
+
+  <hr class="my-4">
+
+  <p class="fs-5">Shared message: <span class="text-info">{{ sharedService.sharedMessage }}</span></p>
+
+  <button class="btn btn-warning" (click)="updateSharedMessage()">
+    Update Message (Parent)
+  </button>
+</div>
